@@ -1,0 +1,28 @@
+
+name: Build Baldi PSP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: pspdev/pspdev:latest
+
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Compile for PSP
+        run: |
+          make
+
+      - name: Upload EBOOT
+        uses: actions/upload-artifact@v4
+        with:
+          name: Baldi-PSP
+          path: EBOOT.PBP
