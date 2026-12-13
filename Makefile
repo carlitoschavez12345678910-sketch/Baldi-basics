@@ -1,4 +1,3 @@
-
 TARGET = EBOOT
 OBJS = src/main.o
 
@@ -14,3 +13,4 @@ EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = Baldi's Basics PSP
 
 include $(PSPSDK)/lib/build.mak
+
