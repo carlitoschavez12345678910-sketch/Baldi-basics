@@ -10,7 +10,7 @@ ASFLAGS = $(CFLAGS)
 LIBS = -lpspdebug -lpspdisplay -lpspctrl -lpspkernel
 
 EXTRA_TARGETS = EBOOT.PBP
-PSP_EBOOT_TITLE = Baldi's Basics PSP
+PSP_EBOOT_TITLE = Baldis Basics PSP
 
 include $(PSPSDK)/lib/build.mak
 
