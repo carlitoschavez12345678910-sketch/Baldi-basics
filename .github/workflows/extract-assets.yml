@@ -1,0 +1,41 @@
+
+name: Extract Baldi Assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Prepare
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y unzip jq curl
+
+      - name: Download Baldi ZIP
+        run: |
+          mkdir -p game output
+          API="https://api.github.com/repos/carlitoschavez12345678910-sketch/Baldi-basics/releases/tags/baldi-assets-v1"
+          URL=$(curl -fsSL "$API" | jq -r '.assets[] | select(.name == "Baldi basics.zip") | .browser_download_url' | head -n 1)
+          test -n "$URL"
+          curl -fL "$URL" -o baldi.zip
+          unzip -q baldi.zip -d game
+
+      - name: Inspect Unity files
+        run: |
+          echo "Archivos encontrados:"
+          find game -type f | head -100
+          echo "Ejecutables:"
+          find game -iname "BALDI.exe"
+
+      - name: Upload source inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: Baldi-Unity-Inspection
+          path: game/
+          include-hidden-files: true
