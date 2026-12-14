@@ -3,6 +3,9 @@ name: Extract Baldi Unity Assets
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   extract:
     runs-on: ubuntu-latest
@@ -11,18 +14,23 @@ jobs:
       - name: Install tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y wget tar xz-utils
+          sudo apt-get install -y curl jq unzip xz-utils
+
+      - name: Download Baldi
+        run: |
+          API="https://api.github.com/repos/carlitoschavez12345678910-sketch/Baldi-basics/releases/tags/baldi-assets-v1"
+          URL=$(curl -fsSL "$API" | jq -r '.assets[] | select(.name == "Baldi.basics.zip") | .browser_download_url' | head -n 1)
+          test -n "$URL"
+          curl -fL "$URL" -o baldi.zip
+          unzip -q baldi.zip -d game
 
       - name: Download AssetRipper
         run: |
-          wget https://github.com/AssetRipper/AssetRipper/releases/latest/download/AssetRipper_linux_x64.tar.xz
+          curl -fL https://github.com/AssetRipper/AssetRipper/releases/latest/download/AssetRipper_linux_x64.tar.xz -o ripper.tar.xz
           mkdir AssetRipper
-          tar -xf AssetRipper_linux_x64.tar.xz -C AssetRipper
+          tar -xf ripper.tar.xz -C AssetRipper
 
-      - name: Prepare output
+      - name: Inspect AssetRipper
         run: |
-          mkdir extracted
-
-      - name: Show files
-        run: |
-          find AssetRipper -maxdepth 2 -type f
+          find AssetRipper -maxdepth 3 -type f
+          find game -type f | head -100
