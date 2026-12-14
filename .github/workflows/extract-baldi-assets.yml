@@ -1,0 +1,28 @@
+name: Extract Baldi Unity Assets
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Install tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget tar xz-utils
+
+      - name: Download AssetRipper
+        run: |
+          wget https://github.com/AssetRipper/AssetRipper/releases/latest/download/AssetRipper_linux_x64.tar.xz
+          mkdir AssetRipper
+          tar -xf AssetRipper_linux_x64.tar.xz -C AssetRipper
+
+      - name: Prepare output
+        run: |
+          mkdir extracted
+
+      - name: Show files
+        run: |
+          find AssetRipper -maxdepth 2 -type f
