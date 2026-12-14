@@ -21,7 +21,7 @@ jobs:
         run: |
           mkdir -p game output
           API="https://api.github.com/repos/carlitoschavez12345678910-sketch/Baldi-basics/releases/tags/baldi-assets-v1"
-          URL=$(curl -fsSL "$API" | jq -r '.assets[] | select(.name == "Baldi basics.zip") | .browser_download_url' | head -n 1)
+          URL=$(curl -fsSL "$API" | jq -r '.assets[] | select(.name == "Baldi.basics.zip") | .browser_download_url' | head -n 1)
           test -n "$URL"
           curl -fL "$URL" -o baldi.zip
           unzip -q baldi.zip -d game
