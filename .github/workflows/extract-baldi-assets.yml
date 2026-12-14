@@ -28,9 +28,10 @@ jobs:
         run: |
           curl -fL https://github.com/AssetRipper/AssetRipper/releases/latest/download/AssetRipper_linux_x64.tar.xz -o ripper.tar.xz
           mkdir AssetRipper
-          tar -xf ripper.tar.xz -C AssetRipper
-
-      - name: Inspect AssetRipper
+          tar -xf ripper.tar.xz -C AssetRipper            
+         
+              - name: Inspect AssetRipper
         run: |
           find AssetRipper -maxdepth 3 -type f
           find game -type f | head -100
+ 
